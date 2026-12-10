@@ -279,3 +279,29 @@ When finished:
 - **v1 — MCP discovery.** The initial notebook installed the LangChain MCP extra, used separate asynchronous adapters, and printed the full DeepWiki and Tavily tool catalogs. The Tavily key came from Colab Secrets and transport errors were suppressed to protect the authenticated URL.
 - **v2 — Library adoption reviews.** The specification above follows successful discovery of three DeepWiki and five Tavily tools. It narrows agent access to targeted research tools to limit context, defines the adoption criteria, introduces a conversational LangGraph loop, and adds LangSmith tracing and five test conversations for inspection in Colab.
 - **v2 implementation detail.** The prompt uses the explicit verdict `Undetermined` when evidence is insufficient and no verified Avoid rule applies. This keeps the verdict-first format while making the uncertainty visible. MCP calls retain their original tool schemas and receive credential redaction and fixed error handling before results or exceptions pass to the graph.
+
+## 15. Final v3 research and response requirements
+
+Sections 1–13 define the baseline requirements. This section supersedes the earlier file and delivery scope in sections 1 and 14. The latest implementation is `library_scout_v3.ipynb`, derived from v2. Preserve both earlier notebooks. Keep the original five test conversations and add a separate `astral-sh/ruff` conversation that exercises the below-1.0 route to `Try first` if the current license and release evidence meet the prerequisites. Keep the graph, model, MCP tools, checkpointer, and LangSmith tracing from v2.
+
+1. Start targeted Tavily searches with `max_results=3`. Expand only to resolve a specific evidence gap or conflicting result.
+2. Check the exact public GitHub repository early. If a direct lookup and a focused public check cannot establish access, report the limitation and stop broad research. A 404 alone cannot distinguish a private repository from a nonexistent one.
+3. State technical suitability and company adoption eligibility separately in comparisons. Technical preference does not override the verdict rules.
+4. Confirm the exact security advisory identifier, affected versions, and remediation or fixed version against an authoritative record before reporting them. State uncertainty about any unresolved discrepancy.
+5. For every successful name-only resolution, display the selected identifier explicitly as `Repository: owner/name` after the verdict.
+6. Reuse relevant verified facts from the conversation history. Refresh time-sensitive evidence when needed and research libraries introduced in follow-up questions.
+
+Create `traces.md` with verified baseline findings for sections A–C and the implemented prompt improvement for D. Keep three public-link placeholders until sharing is approved. Keep observed v2 results distinct from any future v3 measurements.
+
+### Why v3 changed
+
+| Revision | Evidence and reason |
+| --- | --- |
+| Start with three search results | Trace A's first tool batch included three advanced searches asking for ten results each. The next model call used 14.51K tokens versus 1.924K on the first call. Smaller initial searches limit how much material enters the next decision. |
+| Verify repository access early | In Trace C, the exact repository URL was extracted only after DeepWiki and four search calls. The 404 provided the clearest access evidence. |
+| Separate technical suitability and policy eligibility | A gave HTTPX an Avoid verdict on licensing grounds. B found HTTPX better suited to native async and restated the policy limitation. Separate labels make the distinction explicit. |
+| Cross-check advisory details | Trace A showed different advisory identifiers in a verification query and in the final review. The new instruction checks the exact record before reporting a claim. |
+| Display the selected repository | The assignment requires an explicit choice for name-only reviews. A dedicated line makes that choice visible and easy to verify in the existing Pydantic test. |
+| Reuse verified context | B resolved the HTTPX reference using the same thread. Its first model call used 24.17K tokens before new tools ran. The prompt directs research toward the new or stale facts while keeping conversation history available. |
+
+The recorded traces are from v2. V3 has no measured run results yet.
